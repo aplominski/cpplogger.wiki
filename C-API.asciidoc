@@ -91,4 +91,4 @@ logger.error("Failed to connect to database", 3);
 * If `console_enabled` is set to `true`, logs will be printed to `std::cout`.
 * All log messages include a timestamp formatted as `[ DD:MM:YY HH:MM:SS ]`.
 * The log file is opened in append mode (`std::ios::app`), ensuring that new logs are added at the end of the file.
-
+* Functions: `cpplogger_log()`, `cpplogger_info()`, `cpplogger_warning()`, `cpplogger_error()` can be shortened to: `log()`, `info()`, `warning()`, `error()` by using the `__use_cpplogger_macros` macro
