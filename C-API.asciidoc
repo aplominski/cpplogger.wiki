@@ -1,12 +1,13 @@
+= Documentation for the `cpplogger_handle` struct
 
-= Documentation for the `cpplogger` class
+== General informations about `cpplogger_handle` struct
+The cpplogger_handle structure contains a void* pointer that is needed for the C API to work. Do not attempt to call this pointer. The call may terminate with undefined behavior.
 
-== General Description
-The `cpplogger` class provides a simple logging mechanism for C++. It allows logging messages to both a file and the console. The logger supports different log levels such as `info`, `warning`, and `error`.
+= Functions adapted for use with API
 
 == Constructor and Destructor
 
-=== `cpplogger(bool console_enabled, std::string log_file)`
+=== `cpplogger_handle* cpplogger_create(bool console_enabled, const char* log_file)`
 Initializes the logger by opening or creating a log file and writing an initialization message.
 
 ==== Parameters:
@@ -14,78 +15,85 @@ Initializes the logger by opening or creating a log file and writing an initiali
 * `log_file`: The path to the log file where logs will be stored.
 
 ==== Example:
-[source,c++]
+[source,c]
 ----
-cpplogger logger(true, "app.log");
+cpplogger_handle* handle = cpplogger_create(true, "abc.txt");
 ----
 
----
-
-=== `~cpplogger()`
+=== `void cpplogger_destroy(cpplogger_handle* handle)`
 Closes the log file when the logger instance is destroyed.
 
----
+==== Parameters:
+* `handle`: A handle to the class that should be destroyed
 
-== Methods
+==== Example:
+[source,c]
+----
+cpplogger_handle* handle = cpplogger_create(true, "abc.txt"); 
+cpplogger_destroy(handle);
+----
 
-=== `void log(std::string msg)`
+== Methods for saving logs
+
+=== `void cpplogger_log(const char* msg, cpplogger_handle handle);`
 Logs a general message with a timestamp.
 
 ==== Parameters:
 * `msg`: The log message.
+* `handle`: A handle to the class whose configuration the method is to be called with.
 
 ==== Example:
-[source,c++]
+[source,c]
 ----
-logger.log("Application started");
+cpplogger_handle* handle = cpplogger_create(true, "abc.txt");
+cpplogger_log("Hello",handle);
 ----
 
----
-
-=== `void info(std::string msg, int level)`
+=== `void cpplogger_info(const char* msg, int level, cpplogger_handle handle);`
 Logs an informational message with a specified importance level.
 
 ==== Parameters:
 * `msg`: The log message.
 * `level`: The importance level of the message.
+* `handle`: A handle to the class whose configuration the method is to be called with.
 
 ==== Example:
-[source,c++]
+[source,c]
 ----
-logger.info("Initialized component", 1);
+cpplogger_handle* handle = cpplogger_create(true, "abc.txt");
+cpplogger_info("Hello",1,handle);
 ----
 
----
-
-=== `void warning(std::string msg, int level)`
+=== `void cpplogger_warning(const char* msg, int level, cpplogger_handle handle);`
 Logs a warning message with a specified importance level.
 
 ==== Parameters:
 * `msg`: The warning message.
-* `level`: The importance level of the warning.
+* `level`: The importance level of the message.
+* `handle`: A handle to the class whose configuration the method is to be called with.
 
 ==== Example:
-[source,c++]
+[source,c]
 ----
-logger.warning("Low disk space", 2);
+cpplogger_handle* handle = cpplogger_create(true, "abc.txt");
+cpplogger_warning("Hello",1,handle);
 ----
 
----
-
-=== `void error(std::string msg, int level)`
+=== `void cpplogger_error(const char* msg, int level, cpplogger_handle handle);`
 Logs an error message with a specified importance level.
 
 ==== Parameters:
-* `msg`: The error message.
-* `level`: The importance level of the error.
+* `msg`: The warning message.
+* `level`: The importance level of the message.
+* `handle`: A handle to the class whose configuration the method is to be called with.
 
 ==== Example:
-[source,c++]
+[source,c]
 ----
-logger.error("Failed to connect to database", 3);
+cpplogger_handle* handle = cpplogger_create(true, "abc.txt");
+cpplogger_error("Hello",1,handle);
 ----
 
----
 
 == Notes
 * If `console_enabled` is set to `true`, logs will be printed to `std::cout`.
